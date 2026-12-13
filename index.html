@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111711">
+  <meta name="description" content="Kimi Life OS — personal routine and progress tracker">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>KIMI // LIFE OS</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">K</span><span>KIMI <i>// LIFE OS</i></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="home"><span>◈</span> Overview</button>
+        <button class="nav-item" data-view="today"><span>☑</span> Daily checklist</button>
+        <button class="nav-item" data-view="habits"><span>✳</span> Habits & goals</button>
+        <button class="nav-item" data-view="journal"><span>✎</span> Life journal</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Reports & compare</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-label">YOUR SYSTEM</div>
+        <div class="offline-pill"><span class="pulse"></span> Local-first · Offline ready</div>
+        <p>Small steps. Real progress.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">K</span> KIMI <i>// LIFE OS</i></div>
+        <div class="top-meta"><span id="todayDate"></span><span class="status-dot"></span><span>PERSONAL DASHBOARD</span></div>
+        <button class="avatar" id="settingsBtn" title="Settings">K</button>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL COMMAND CENTER</div>
+            <h1>Build your days.<br><em>Shape your life.</em></h1>
+            <p class="hero-copy">A little progress, every day. Track what you do, notice what changes, and keep moving at your own pace.</p>
+          </div>
+          <div class="hero-orbit"><div class="orbit-ring"></div><div class="orbit-core">K<span>+</span></div><div class="orbit-caption">LIFE<br>IN MOTION</div></div>
+        </div>
+
+        <div class="section-head"><div><div class="eyebrow">TODAY AT A GLANCE</div><h2>Your progress</h2></div><button class="text-btn" data-goto="today">Open checklist ↗</button></div>
+        <div class="stats-grid">
+          <article class="stat-card stat-highlight"><div class="stat-top"><span>DAILY COMPLETION</span><span>↗</span></div><div class="stat-value" id="completionStat">0%</div><div class="progress-track"><div id="completionBar" class="progress-fill"></div></div><small id="completionHint">Start with one task.</small></article>
+          <article class="stat-card"><div class="stat-top"><span>TASKS DONE</span><span>✓</span></div><div class="stat-value" id="tasksStat">0<span class="stat-unit"> / 0</span></div><small>Today's checklist</small></article>
+          <article class="stat-card"><div class="stat-top"><span>ACTIVE HABITS</span><span>✳</span></div><div class="stat-value" id="habitsStat">0</div><small>Habits you're tracking</small></article>
+          <article class="stat-card"><div class="stat-top"><span>STREAK</span><span>✦</span></div><div class="stat-value" id="streakStat">0<span class="stat-unit"> days</span></div><small>Days with at least one win</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head"><div><div class="eyebrow">YOUR NEXT STEPS</div><h3>Today's focus</h3></div><span class="tag" id="focusDate">TODAY</span></div>
+            <div id="homeTasks" class="task-preview"></div>
+            <button class="wide-outline" data-goto="today">View all tasks <span>→</span></button>
+          </article>
+          <article class="panel quote-panel">
+            <div class="eyebrow">A NOTE TO YOURSELF</div>
+            <div class="quote-mark">“</div>
+            <h3>You don't need a perfect day. You need a day you can build on.</h3>
+            <p>Career, faith, fitness, creativity and rest can coexist. Give each its place.</p>
+            <div class="quote-sign">— KIMI</div>
+          </article>
+        </div>
+        <div class="section-head lower-head"><div><div class="eyebrow">WEEKLY RHYTHM</div><h2>This week so far</h2></div><button class="text-btn" data-goto="reports">See report ↗</button></div>
+        <article class="panel week-panel"><div id="weekBars" class="week-bars"></div><div class="week-legend"><span><i class="legend-lime"></i> Tasks completed</span><span id="weekTotal">0 completed this week</span></div></article>
+      </section>
+
+      <section class="view" id="view-today">
+        <div class="page-heading"><div class="eyebrow">SHOW UP FOR YOURSELF</div><h1>Daily <em>checklist.</em></h1><p>Check off what you complete. Missed tasks are information, not failure.</p></div>
+        <div class="date-switch"><button id="prevDay" class="icon-btn">←</button><div><strong id="checkDate"></strong><small id="checkSub">YOUR DAILY PLAN</small></div><button id="nextDay" class="icon-btn">→</button><button id="todayBtn" class="today-btn">Today</button></div>
+        <div class="daily-progress"><div><span>DAY PROGRESS</span><strong id="dayPercent">0%</strong></div><div class="progress-track"><div id="dayBar" class="progress-fill"></div></div></div>
+        <div id="checklistGroups"></div>
+        <div class="add-task-row"><input id="newTaskInput" placeholder="Add a personal task..." maxlength="90"><select id="newTaskGroup"><option>Personal</option><option>Study</option><option>Work</option><option>Faith</option><option>Fitness</option></select><button id="addTaskBtn" class="primary-btn">＋ Add task</button></div>
+      </section>
+
+      <section class="view" id="view-habits">
+        <div class="page-heading"><div class="eyebrow">CONSISTENCY OVER INTENSITY</div><h1>Habits & <em>goals.</em></h1><p>Track the activities that make your life feel like yours.</p></div>
+        <div class="habit-summary"><div><span>TRACKED THIS WEEK</span><strong id="habitDone">0</strong></div><div><span>HABITS</span><strong id="habitCount">0</strong></div><div><span>WEEKLY RATE</span><strong id="habitRate">0%</strong></div></div>
+        <div id="habitList" class="habit-list"></div>
+        <div class="add-habit panel"><div><div class="eyebrow">MAKE IT YOURS</div><h3>Add a habit</h3></div><div class="habit-form"><input id="habitName" placeholder="e.g. Reading / walk / practice" maxlength="45"><select id="habitCategory"><option>Fitness</option><option>Faith</option><option>Creativity</option><option>Learning</option><option>Personal</option></select><button id="addHabitBtn" class="primary-btn">Add habit</button></div></div>
+      </section>
+
+      <section class="view" id="view-journal">
+        <div class="page-heading"><div class="eyebrow">NOTICE YOUR OWN GROWTH</div><h1>Life <em>journal.</em></h1><p>Write what changed, what felt difficult, and what you're proud of.</p></div>
+        <div class="journal-layout">
+          <article class="panel journal-editor">
+            <div class="panel-head"><div><div class="eyebrow">DAILY REFLECTION</div><h3 id="journalDate"></h3></div><span class="tag">PRIVATE · ON THIS DEVICE</span></div>
+            <label>What went well today?<textarea id="journalWin" placeholder="A small win still counts..."></textarea></label>
+            <label>What was difficult?<textarea id="journalHard" placeholder="What took your energy today?"></textarea></label>
+            <label>What changed in my life or mindset?<textarea id="journalChange" placeholder="Something I noticed about myself..."></textarea></label>
+            <label>What do I want to focus on tomorrow?<textarea id="journalTomorrow" placeholder="One realistic next step..."></textarea></label>
+            <button id="saveJournal" class="primary-btn">Save reflection</button><span id="journalSaved" class="saved-note"></span>
+          </article>
+          <article class="panel journal-history"><div class="eyebrow">PAST REFLECTIONS</div><h3>Your timeline</h3><div id="journalHistory"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-reports">
+        <div class="page-heading"><div class="eyebrow">LOOK BACK. LEARN. ADJUST.</div><h1>Progress <em>report.</em></h1><p>Compare weeks and export your progress to share or keep as a backup.</p></div>
+        <div class="report-controls"><label>REPORT RANGE<select id="reportRange"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></label><button id="exportJson" class="outline-btn">↓ Export backup (JSON)</button><button id="exportCsv" class="outline-btn">↓ Export tasks (CSV)</button><button id="printReport" class="primary-btn">Print / Save PDF</button></div>
+        <div class="report-grid">
+          <article class="report-card"><span>COMPLETED TASKS</span><strong id="reportDone">0</strong><small>Within selected range</small></article>
+          <article class="report-card"><span>COMPLETION RATE</span><strong id="reportRate">0%</strong><small>Based on scheduled tasks</small></article>
+          <article class="report-card"><span>JOURNAL ENTRIES</span><strong id="reportJournals">0</strong><small>Days reflected on</small></article>
+          <article class="report-card"><span>HABIT CHECK-INS</span><strong id="reportHabitChecks">0</strong><small>Within selected range</small></article>
+        </div>
+        <div class="content-grid report-content">
+          <article class="panel"><div class="eyebrow">WEEK-TO-WEEK COMPARISON</div><h3>Last 7 days vs previous 7</h3><div id="comparison"></div></article>
+          <article class="panel"><div class="eyebrow">YOUR REFLECTION</div><h3>Changes you recorded</h3><div id="changeHighlights" class="change-highlights"></div></article>
+        </div>
+        <article class="panel report-chart"><div class="eyebrow">DAILY COMPLETION</div><h3>Activity over time</h3><div id="reportBars" class="report-bars"></div></article>
+        <div class="report-footer"><span>YOUR DATA IS STORED LOCALLY IN THIS BROWSER.</span><button id="importBtn" class="text-btn">Import backup ↗</button><input type="file" id="importFile" accept="application/json" hidden></div>
+      </section>
+
+      <footer class="app-footer"><span>KIMI // LIFE OS</span><span>YOUR PACE. YOUR PROGRESS.</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <div id="settingsModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeSettings">×</button><div class="eyebrow">PERSONALIZE YOUR SPACE</div><h2>Settings</h2><label>Your display name<input id="displayName" value="Kimi"></label><p class="muted">Your entries stay in this browser on this device. Export a JSON backup regularly if you want to move your data.</p><button id="saveSettings" class="primary-btn">Save settings</button><button id="resetData" class="danger-btn">Reset all app data</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
